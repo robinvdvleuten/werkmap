@@ -774,7 +774,7 @@ test("print setup refuses what a reader could not carry", () => {
   // 0 is the clear, so the floor a caller is told about is 0 and not 1.
   assert.throws(() => sheet.print({ titles: -1 }), {
     name: "RangeError",
-    message: /titles expected 0, or a row count between 1 and 1048576, got -1/,
+    message: /titles: expected an integer between 0 and 1048576, got -1/,
   });
   assert.throws(() => sheet.print({ titles: 1_048_577 }), {
     name: "RangeError",
