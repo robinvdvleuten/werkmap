@@ -260,6 +260,26 @@ test("identical styles collapse to one entry", async () => {
   assert.match(styles, /<cellXfs count="2">/, "one default format and one styled");
 });
 
+test("a style equal to the default is the default, whatever order its keys are in", async () => {
+  const wb = workbook();
+  wb.sheet("Report").row([
+    { value: 1, style: {} },
+    { value: 2, style: { numberFormat: "General", font: { size: 11 }, border: {} } },
+    { value: 3, style: { font: { bold: true, size: 12 } } },
+    { value: 4, style: { font: { size: 12, bold: true } } },
+  ]);
+  const bytes = await wb.bytes();
+  const styles = xml(bytes)["xl/styles.xml"];
+
+  assert.match(styles, /<fonts count="2">/, "the default font and one bold 12-point one");
+  assert.match(styles, /<borders count="1">/);
+  assert.match(styles, /<cellXfs count="2">/);
+  assert.match(
+    xml(bytes)["xl/worksheets/sheet1.xml"],
+    /<c r="A1"><v>1<\/v><\/c><c r="B1"><v>2<\/v>/,
+  );
+});
+
 test("repeated text interns once", async () => {
   const wb = workbook();
   const sheet = wb.sheet("Report");
