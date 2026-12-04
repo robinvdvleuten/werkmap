@@ -582,6 +582,15 @@ test("print setup takes each key on its own, and calls merge", async () => {
   assert.match(written, /<pageSetup paperSize="5" orientation="portrait"\/>/);
 });
 
+test("a later call can turn fit off, or clear a key by naming it undefined", async () => {
+  const wb = workbook();
+  const sheet = wb.sheet("Report");
+  sheet.row([{ value: 1 }]);
+  sheet.print({ size: "A4", fit: true });
+  sheet.print({ size: undefined, fit: false });
+  assert.doesNotMatch(xml(await wb.bytes())["xl/worksheets/sheet1.xml"], /<sheetPr|<pageSetup/);
+});
+
 test("a margin alone writes margins and no page setup", async () => {
   const wb = workbook();
   const sheet = wb.sheet("Report");
