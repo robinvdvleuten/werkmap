@@ -988,6 +988,15 @@ test("a linked cell reaches a reader as a hyperlink, external and internal alike
   assert.equal(rels.match(/<Relationship /g).length, 1, "one relationship per destination");
 });
 
+test("a URL is written as given, without the cell-text escape for `_xHHHH_`", async () => {
+  const wb = workbook();
+  const sheet = wb.sheet("Report");
+  sheet.row([{ value: "Raw" }]);
+  sheet.link(1, 1, { url: "https://example.test/_x0041_" });
+  const ws = (await book(await wb.bytes())).getWorksheet("Report");
+  assert.equal(ws.getCell("A1").value.hyperlink, "https://example.test/_x0041_");
+});
+
 test("a sheet that links nothing writes no hyperlinks element and no relationships", async () => {
   const wb = workbook();
   wb.sheet("Report").row([{ value: 1 }]);
