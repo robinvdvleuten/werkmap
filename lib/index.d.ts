@@ -75,12 +75,6 @@ export interface Placement {
   height: number;
 }
 
-/** How a worksheet prints. Every key is optional. */
-/**
- * Text for a page header or footer: a string, or parts in order, where a
- * `{ field }` is a value the reader fills in as it paginates — `page` is the
- * page number and `pages` the page count.
- */
 /**
  * One part of a page header or footer: text, a `{ field }` the reader fills
  * in as it paginates (`page` is the page number, `pages` the page count), or
@@ -103,6 +97,7 @@ export type PrintText =
   | PrintSection
   | { left?: PrintSection; center?: PrintSection; right?: PrintSection };
 
+/** How a worksheet prints. Every key is optional. */
 export interface PrintSetup {
   /**
    * The page margins, in points: one number for all four, or each side named.

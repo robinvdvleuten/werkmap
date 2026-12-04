@@ -9,7 +9,7 @@ Writing is the whole surface, so the package stays small enough to audit. The co
 - **Zero dependencies.** 7.7 kB minified and brotlied, for the whole writer.
 - **Strict CSP, including in the browser.** No `unsafe-eval` and no `unsafe-inline`. A Chromium page under `default-src 'none'; script-src 'self'` writes a workbook and reports any violation back, and the Node suite runs on `--disallow-code-generation-from-strings`.
 - **Write-only, deliberately.** No reader, no formula engine, no chart support — see [Is werkmap the right tool?](#is-werkmap-the-right-tool) before you install it.
-- **Hardened.** 85 tests at 100% branch coverage.
+- **Hardened.** 100% branch coverage, enforced on every run.
 
 ```js
 import { workbook } from "werkmap";
@@ -87,7 +87,7 @@ werkmap writes the slice of the format a report needs, and refuses the rest.
 **It does not fit when:**
 
 - You need to read, edit or convert an existing workbook.
-- You need formulas, charts, pivot tables, conditional formatting, data validation, hyperlinks, comments, sheet protection, or a page header and footer.
+- You need formulas, charts, pivot tables, conditional formatting, data validation, comments, or sheet protection.
 - You need row heights. A reader sizes rows from its own defaults. Column widths it does write — see `sheet.widths`.
 - You have more rows than fit in memory. There is no streaming, row-at-a-time output.
 
