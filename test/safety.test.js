@@ -40,6 +40,11 @@ test("a value the writer refuses never reaches the file", async () => {
   const sheet = wb.sheet("Report");
   sheet.row([{ value: "kept" }]);
   assert.throws(() => sheet.row([{ value: Number.NaN }]));
+  // Twice, so a refused run or font cannot leave a table entry behind.
+  for (let n = 0; n < 2; n++) {
+    assert.throws(() => sheet.row([{ value: [{ text: 1 }] }]), TypeError);
+    assert.throws(() => sheet.row([{ value: 1, style: { font: { name: 5 } } }]), TypeError);
+  }
 
   // The throw happens before the row is appended, so a caught error leaves no
   // half-written row behind.
