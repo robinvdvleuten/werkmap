@@ -222,8 +222,6 @@ test("a row's outline level is an integer Excel can draw", () => {
 });
 
 test("a row option this writer does not know is refused, not dropped", () => {
-  // The defect this closes: an unknown key used to be ignored, so a caller
-  // reaching for a row attribute got no error and no attribute.
   const sheet = sheetOf();
   assert.throws(() => sheet.row([], { levl: 1 }), {
     name: "TypeError",

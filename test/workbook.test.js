@@ -482,8 +482,7 @@ test("a width is written verbatim, one `col` apiece, before the rows", async () 
   const wb = workbook();
   const sheet = wb.sheet("Report");
   sheet.row([{ value: 1 }]);
-  // Nothing rounds it: the unit needed no conversion, so the writer owns no
-  // arithmetic here and has nothing to round.
+  // Nothing rounds it.
   sheet.widths([0.1 + 0.2, 8]);
   const written = xml(await wb.bytes())["xl/worksheets/sheet1.xml"];
 
