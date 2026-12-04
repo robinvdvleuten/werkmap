@@ -238,6 +238,62 @@ test("a row option this writer does not know is refused, not dropped", () => {
       });
 });
 
+test("every option object refuses a key it does not know, not just a row's", () => {
+  const wb = workbook();
+  const logo = wb.image(PNG, "png");
+  const sheet = wb.sheet("Report");
+  const row = sheet.row([{ value: 1 }]);
+  const cell = (style) => () => sheet.row([{ value: 1, style }]);
+  const refused = [
+    [() => workbook({ titel: "Sales" }), /workbook: unknown option "titel"/],
+    [() => sheet.row([{ vaule: 1 }]), /row 2, cell 1: unknown option "vaule"/],
+    [() => sheet.row([{ value: [{ txt: "a" }] }]), /value\[0\]: unknown option "txt"/],
+    [() => sheet.row([{ value: [{ text: "a", font: { bolt: true } }] }]), /font: unknown option/],
+    [cell({ colour: "#000" }), /style: unknown option "colour"/],
+    [cell({ font: { bolt: true } }), /style\.font: unknown option "bolt"/],
+    [cell({ border: { up: null } }), /style\.border: unknown option "up"/],
+    [cell({ border: { top: { style: "thin", width: 2 } } }), /border\.top: unknown option/],
+    [cell({ alignment: { wrap: true } }), /style\.alignment: unknown option "wrap"/],
+    [() => sheet.print({ papersize: "A4" }), /print: unknown option "papersize"/],
+    [() => sheet.print({ header: { middle: "x" } }), /print: header: unknown option "middle"/],
+    [() => sheet.print({ header: [{ text: "x", italic: true }] }), /header\[0\]: unknown option/],
+    [() => sheet.place(logo, { row, width: 1, height: 1, column: 2 }), /place: unknown option/],
+    [() => sheet.link(row, 1, { url: "https://x", title: "x" }), /link: unknown option "title"/],
+    [() => sheet.filter({ top: 1, left: 1, bottom: 1, right: 1, all: true }), /filter: unknown/],
+  ];
+  for (const [call, message] of refused) assert.throws(call, { name: "TypeError", message });
+});
+
+test("every flag is a boolean, not something truthy", () => {
+  const sheet = sheetOf();
+  sheet.row([{ value: 1 }]);
+  const refused = [
+    [() => sheet.row([{ value: 1, style: { font: { bold: 1 } } }]), /style\.font\.bold/],
+    [() => sheet.row([{ value: 1, style: { font: { italic: "yes" } } }]), /font\.italic/],
+    [() => sheet.row([{ value: 1, style: { font: { underline: 1 } } }]), /font\.underline/],
+    [() => sheet.row([{ value: 1, style: { font: { strikethrough: 1 } } }]), /strikethrough/],
+    [() => sheet.row([{ value: 1, style: { alignment: { wrapText: 1 } } }]), /wrapText/],
+    [() => sheet.print({ fit: "yes" }), /print: fit/],
+    [() => sheet.print({ header: [{ text: "x", bold: 1 }] }), /header\[0\]\.bold/],
+  ];
+  for (const [call, message] of refused)
+    assert.throws(call, {
+      name: "TypeError",
+      message: new RegExp(`${message.source}: expected a boolean`),
+    });
+});
+
+test("a style part that is not an object is refused rather than read as empty", () => {
+  const sheet = sheetOf();
+  for (const [style, message] of [
+    [{ font: "bold" }, /style\.font: expected a font object/],
+    [{ border: "thin" }, /style\.border: expected a border object/],
+    [{ border: { top: "thin" } }, /border\.top: expected a \{ style, color \} edge/],
+    [{ alignment: "center" }, /style\.alignment: expected an alignment object/],
+  ])
+    assert.throws(() => sheet.row([{ value: 1, style }]), { name: "TypeError", message });
+});
+
 test("a print header or footer is text a reader can hold", () => {
   const sheet = sheetOf();
   sheet.row([{ value: 1 }]);

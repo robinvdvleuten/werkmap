@@ -754,8 +754,8 @@ test("print setup refuses what a reader could not carry", () => {
   assert.throws(
     () => sheet.print({ margin: { top: 1, right: 1, bottom: 1, left: 1, gutter: 1 } }),
     {
-      name: "RangeError",
-      message: /print: margin takes top, right, bottom and left/,
+      name: "TypeError",
+      message: /print: margin: unknown option "gutter"/,
     },
   );
   assert.throws(() => sheet.print({ size: "A2" }), {

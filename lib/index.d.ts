@@ -255,6 +255,9 @@ export interface Workbook {
 /**
  * Open a workbook.
  *
+ * Every object this API takes holds only the keys its type names: an unknown
+ * key throws rather than being ignored, and a flag is a boolean or absent.
+ *
  * The document's created and modified dates are always `1970-01-01T00:00:00Z`
  * and cannot be overridden: byte-identity for the same input is this writer's
  * headline promise, and an overridable clock would redefine "the same input"

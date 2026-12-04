@@ -135,7 +135,7 @@ sheet.row([{ value: "Laptop" }], { level: 2, hidden: true });
 sheet.row([{ value: "Subtotal" }], { level: 1, collapsed: true });
 ```
 
-An option this does not know is **refused**, not ignored: a misspelt one would otherwise be a row attribute you asked for and never got.
+An option this does not know is **refused**, not ignored, as it is in every object this API takes — see [Errors](#errors).
 
 A sheet that outlines any row also states the workbook's default row height, 15 points, because the format requires it beside the deepest level. A sheet with no outline states neither, and a reader keeps its own default. That is the one place this writer names a row height, and it names the default rather than one of its own.
 
@@ -259,6 +259,8 @@ If you want a fingerprint that survives all of that, hash the **parts** rather t
 ## Errors
 
 The writer throws native `TypeError` and `RangeError` at the boundary, with a message naming the offending argument. There is no custom error class and no error codes: any one of these is a mistake in the calling code rather than a condition to branch on, and zero dependencies means nothing to import in order to write a `catch`.
+
+Every object you pass — a cell, a style and each part of it, a rich-text run, the print setup, a placement, a filter range, a link target, the metadata — holds only the keys documented for it. A key it does not know throws a `TypeError` rather than being ignored, because a misspelt one would otherwise be an option you asked for and never got. A flag such as `bold`, `wrapText`, `fit` or `hidden` is `true`, `false` or absent; anything merely truthy throws.
 
 Leniency belongs where a document is authored. Strictness belongs here, because the job is never to emit a file a reader offers to repair.
 
