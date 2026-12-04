@@ -38,6 +38,9 @@ test("a sheet name Excel refuses is refused here", () => {
 
   wb.sheet("Report");
   assert.throws(() => wb.sheet("Report"), { name: "RangeError", message: /already exists/ });
+  assert.throws(() => wb.sheet("REPORT"), { name: "RangeError", message: /already exists/ });
+  wb.sheet("Été");
+  assert.throws(() => wb.sheet("été"), { name: "RangeError", message: /already exists/ });
 });
 
 test("a row is an array of cells", () => {

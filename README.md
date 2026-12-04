@@ -115,7 +115,7 @@ Identical bytes deduplicate and return the id already issued, so the same logo o
 
 ### `workbook.sheet(name) -> Sheet`
 
-Any number of sheets, in call order. Throws on a name a reader refuses: empty, over 31 characters, containing `: \ / ? * [ ]`, or a duplicate.
+Any number of sheets, in call order. Throws on a name a reader refuses: empty, over 31 characters, containing `: \ / ? * [ ]`, or a duplicate — compared ignoring case, as Excel does.
 
 ### `workbook.bytes() -> Promise<Uint8Array>`
 

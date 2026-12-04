@@ -240,7 +240,8 @@ export interface Workbook {
   image(bytes: Uint8Array, format: "png" | "jpeg"): number;
   /**
    * Add a worksheet. Throws on a name Excel refuses: empty, over 31
-   * characters, containing `: \ / ? * [ ]`, or a duplicate.
+   * characters, containing `: \ / ? * [ ]`, or a duplicate (compared ignoring
+   * case, as Excel does).
    */
   sheet(name: string): Sheet;
   /**
